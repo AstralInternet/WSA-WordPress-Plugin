@@ -2,9 +2,9 @@
 Contributors: astralinternet, neutrall, sleyeur
 Tags: cache, purge, wsa, website acceleration
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,6 +29,11 @@ This plugin will function on servers that have the Website Accelerator installed
 
 
 == Changelog ==
+
+= 1.2.4 =
+* Tested and declared compatible with WordPress 7.2.
+* Removed the PHP 8.5 deprecation notice raised by `curl_close()` during the WSA module detection; the call is now only made on PHP 7.x, where it still has an effect.
+* Fixed the fallback WSA path discovery (used when the plugin path does not follow the standard cPanel layout): the purge file is now written inside the `.wsa` folder instead of next to it as `.wsaempty.me`.
 
 = 1.2.3 =
 * Tested and declared compatible with WordPress 7.1.

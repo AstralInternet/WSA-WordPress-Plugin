@@ -9,7 +9,7 @@
  * Astral Internet - Website Acceleration class
  *
  * @author          Astral Internet inc. <support@astralinternet.com>
- * @version         1.2.1
+ * @version         1.2.2
  * @copyright       2021 Copyright (C) 2021, Astral Internet inc. -
  *                  support@astralinternet.com
  * @license         https://www.gnu.org/licenses/gpl-3.0.html GNU General
@@ -425,7 +425,13 @@ class WSA
         curl_setopt($ch, CURLOPT_HEADER, 1);
         curl_setopt($ch, CURLOPT_NOBODY, 1);
         $output = curl_exec($ch);
-        curl_close($ch);
+
+        // curl_close() has been a no-op since PHP 8.0 (handles are objects
+        // freed automatically) and is deprecated as of PHP 8.5. Only call it
+        // on PHP 7.x, where the handle is still a resource.
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
 
         // curl_exec returns false on failure; normalise to an empty string so
         // downstream callers can feed the value to strpos() without tripping
@@ -542,9 +548,11 @@ class WSA
 
                 /**
                  * Set the absolute path if the recursive function manages to
-                 * find it.
+                 * find it. Append the trailing slash so callers can add the
+                 * file name directly, like with the cPanel path above
+                 * (otherwise "empty.me" would become "../.wsaempty.me").
                  */
-                $absPath = $currentBacktracePath;
+                $absPath = $currentBacktracePath . '/';
             } else {
 
                 // Define empty path on failure.
